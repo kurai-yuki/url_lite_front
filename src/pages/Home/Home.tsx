@@ -1,6 +1,5 @@
 import { Check, Copy, Link2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-
 import { LinkCard } from "../../components/LinkCard/LinkCard";
 import { Loading } from "../../components/Loading/Loading";
 import { Sidebar } from "../../components/Sidebar/Sidebar";
@@ -10,15 +9,15 @@ import "./Home.css";
 import {
   createShortLink,
   deleteUserLink,
-  getUserLinksByUsername,
+  getUserLinksByUserId,
 } from "../../services/link-service";
-import type { UserLink } from "../../types/user-link";
 import { useAuth } from "../../hooks/useAuth";
+import type { Link } from "../../types/link";
 
 export function Home() {
   const { user, logout } = useAuth();
 
-  const [links, setLinks] = useState<UserLink[]>([]);
+  const [links, setLinks] = useState<Link[]>([]);
   const [loadingLinks, setLoadingLinks] = useState(true);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState("");
@@ -31,7 +30,7 @@ export function Home() {
     setLoadingLinks(true);
 
     try {
-      const result = await getUserLinksByUsername(user.username);
+      const result = await getUserLinksByUserId(user.id);
       setLinks(result);
     } catch {
       setError("Não foi possível carregar seus links.");
@@ -86,7 +85,7 @@ export function Home() {
 
     try {
       await deleteUserLink(linkId);
-      const userLinks = await getUserLinksByUsername(user.username);
+      const userLinks = await getUserLinksByUserId(user.id);
 
       setLinks(userLinks);
 
