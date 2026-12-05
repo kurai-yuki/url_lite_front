@@ -5,6 +5,7 @@ import { Home } from "../pages/Home/Home";
 import { Redirect } from "../pages/Redirect/Redirect";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { IsLoggedProtection } from "./IsLoggedProtection";
+import { CategoryDetails } from "../pages/CategoryDetails/CategoryDetails";
 
 export function AppRoutes() {
   return (
@@ -23,6 +24,15 @@ export function AppRoutes() {
         element={
           <ProtectedRoute>
             <Home />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/categories/:id"
+        element={
+          <ProtectedRoute>
+            <CategoryDetails />
           </ProtectedRoute>
         }
       />
